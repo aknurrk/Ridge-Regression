@@ -1,11 +1,11 @@
 # Kernel ridge regression
 
-How do you fit a curve without letting every noisy point pull it in a different direction?
+I fitted a straight line and a curve to the same noisy data. The line misses the dips near the ends of the plot. The Gaussian kernel lets nearby points have more influence on the fit.
 
-I started with ordinary least squares and added a penalty that keeps the coefficients small. Then I tried polynomial and Gaussian kernels. Both let the fitted curve bend, but they do it in different ways. A polynomial kernel sets the degree of the curve, while a Gaussian kernel controls how far each observation’s influence reaches.
+![Linear fit and Gaussian kernel ridge regression on 40 simulated observations](figure.svg)
 
-## Try it
+I recreated this example using the notebook’s formula with a fixed noise seed of 42, a bandwidth of 0.5 and a penalty of 0.1. The notebook draws fresh noise, so the points can change between runs.
 
-Open the [notebook](Ridge%20Regression.ipynb) in Jupyter with NumPy, pandas and Matplotlib. The application section reads a tab-separated file named `KRR_example.csv` from the working directory.
+The notebook also compares polynomial and Gaussian kernels on income data. That section reads a tab-separated file called `KRR_example.csv`.
 
-Try keeping the kernel fixed and increasing the penalty. Then hold the penalty fixed and change the Gaussian bandwidth. Comparing those plots makes it easier to see what each parameter does.
+[Open the notebook](Ridge%20Regression.ipynb) · Python, NumPy, pandas and Matplotlib
